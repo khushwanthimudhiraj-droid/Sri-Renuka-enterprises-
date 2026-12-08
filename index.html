@@ -179,7 +179,7 @@ async function loadItems() {
     });
 
   } catch (error) {
-    status.textContent = "Unable to load items. Please check website settings.";
+    status.textContent = error.message;
     console.error(error);
   }
 }
