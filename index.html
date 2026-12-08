@@ -29,7 +29,7 @@ footer{padding:25px 0;background:#0b1b14;color:#aebfb3;font-size:12px}.foot{disp
 <body>
 <header><div class="wrap nav">
 <a class="brand" href="#"><span class="brandmark">♻</span><span>SRI RENUKA ENTERPRISES<small>SCRAP • RECYCLING • RECOVERY</small></span></a>
-<nav class="navlinks"><a href="#gallery">Gallery</a><a href="#about">About</a><a href="#contact">Location</a><a class="navcta" href="https://wa.me/918309663007" target="_blank" rel="noopener">Contact Us ↗</a></nav>
+<nav class="navlinks"><a href="#gallery">Prices & Photos</a><a href="#about">About</a><a href="#contact">Location</a><a class="navcta" href="tel:8309663007">Call Us ↗</a></nav>
 </div></header>
 <main>
 <section class="hero"><div class="wrap hero-grid">
@@ -39,7 +39,7 @@ footer{padding:25px 0;background:#0b1b14;color:#aebfb3;font-size:12px}.foot{disp
 <div class="hero-art"><div class="art-card"><strong>Responsible recycling starts here.</strong><p style="font-size:13px;color:#65756d;margin:7px 0 0">A simple way to connect with Sri Renuka Enterprises.</p><div class="art-stats"><div><b>All</b><span>Scrap types</span></div><div><b>Local</b><span>Business</span></div><div><b>Direct</b><span>Enquiries</span></div></div></div></div>
 </div></section>
 <div class="trust"><div class="wrap trustrow"><div class="trustitem"><span class="trusticon">♻</span>All types of scrap</div><div class="trustitem"><span class="trusticon">📍</span>Convenient local location</div><div class="trustitem"><span class="trusticon">📞</span>Direct phone enquiries</div></div></div>
-<section id="gallery"><div class="wrap"><div class="section-head"><div><div class="kicker">Our materials</div><h2>Scrap gallery</h2><p class="sub">Browse the latest scrap photos and videos shared by our team.</p></div></div>
+<section id="gallery"><div class="wrap"><div class="section-head"><div><div class="kicker">Our materials</div><h2>Scrap prices & photos</h2><p class="sub">See the latest materials and prices shared by Sri Renuka Enterprises. Prices may change; call us to confirm.</p></div></div>
 <div class="chips"><span class="chip">Iron & Steel</span><span class="chip">Metal</span><span class="chip">Plastic</span><span class="chip">Paper</span><span class="chip">And more</span></div>
 <div id="galleryGrid" class="gallery"><div class="empty"><div class="symbol">▧</div><strong>Gallery coming soon</strong><p>Our latest scrap photos and videos will appear here.</p></div></div>
 </div></section>
@@ -51,117 +51,50 @@ footer{padding:25px 0;background:#0b1b14;color:#aebfb3;font-size:12px}.foot{disp
 <div class="contact-row"><span class="ic">💬</span><div><small>WhatsApp</small><strong><a href="https://wa.me/918309663007" target="_blank" rel="noopener">Chat with us ↗</a></strong></div></div>
 <a class="btn primary" style="margin-top:8px" href="https://www.google.com/maps/search/?api=1&query=Green+Meadows+Colony%2C+PPH+Homes+Road%2C+opposite+AMR+Banquets+Hall%2C+Hyderabad%2C+Telangana%2C+India" target="_blank" rel="noopener">Open in Google Maps ↗</a>
 </div>
-<iframe class="map" title="Sri Renuka Enterprises map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Green%20Meadows%20Colony%2C%20PPH%20Homes%20Road%2C%20opposite%20AMR%20Banquets%20Hall%2C%20Hyderabad%2C%20Telangana%2C%20India&output=embed"></iframe>
+<iframe class="map" title="Google Maps directions to Sri Renuka Enterprises" src="https://www.google.com/maps?q=Green+Meadows+Colony,+PPH+Homes+Road,+opposite+AMR+Banquets+Hall,+Hyderabad,+Telangana,+India&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
 </div></div></section>
 </main>
-<footer><div class="wrap foot"><span>© <span id="year"></span> Sri Renuka Enterprises. All rights reserved.</span><span>Scrap • Recycling • Recovery</span></div></footer>
-<button class="admin-launch" id="adminOpen">🔐 Admin</button>
-<div class="modal" id="adminModal"><div class="panel"><div class="panel-head"><div><div class="kicker">Private access</div><h2 style="font-size:25px;margin:5px 0">Admin panel</h2></div><button class="close" id="adminClose" aria-label="Close">×</button></div>
-<div id="firebaseWarning" class="hint">Admin upload requires Firebase setup. Follow the included SETUP guide, then add your Firebase configuration below in index.html.</div>
-<div id="loginArea">
-<div class="field"><label for="email">Admin email</label><input id="email" type="email" placeholder="Your admin email"></div>
-<div class="field"><label for="password">Password</label><input id="password" type="password" placeholder="Your password"></div>
-<button class="btn primary" id="loginBtn">Sign in</button>
-</div>
-<div id="uploadArea" class="hidden">
-<p class="hint">Signed in. Add a photo or video for the public gallery.</p>
-<div class="field"><label for="title">Material name</label><input id="title" placeholder="e.g. Iron scrap"></div>
-<div class="field"><label for="description">Description (optional)</label><textarea id="description" placeholder="Add details about this material"></textarea></div>
-<div class="field"><label for="mediaFile">Choose photo or video</label><input id="mediaFile" type="file" accept="image/*,video/*"></div>
-<div class="admin-actions"><button class="btn primary" id="uploadBtn">Upload to gallery</button><button class="btn danger" id="logoutBtn">Sign out</button></div>
-<div id="adminItems" style="margin-top:20px"></div>
-</div><div class="status" id="status"></div>
-</div></div>
-<script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, addDoc, getDocs, deleteDoc, doc, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
-import { getStorage, ref, uploadBytes, getDownloadURL, deleteObject } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-storage.js";
+<footer><div class="wrap foot"><span>© <span id="year"></span> Sri Renuka Enterprises. All rights reserved.</span><span>Scrap • Recycling • Recovery · <a href="admin.html" style="color:#d6e2da">Admin login</a></span></div></footer>
 
-// Paste your Firebase web app configuration here after following SETUP.md.
-const firebaseConfig = {
-  apiKey: "AIzaSyA9-ML6sA7CLX2aMYj76Igmv5PbaW4y4vg",
-  authDomain: "sri-renuka-enterprises.firebaseapp.com",
-  projectId: "sri-renuka-enterprises",
-  storageBucket: "sri-renuka-enterprises.firebasestorage.app",
-  messagingSenderId: "777217650527",
-  appId: "1:777217650527:web:6e0bb7ba8c8325d44b50ea",
-  measurementId: "G-P7GNRSR112"
-};
-const configured = true;
-let auth, db, storage;
-if (configured) {
-  const app = initializeApp(firebaseConfig);
-  auth = getAuth(app); db = getFirestore(app); storage = getStorage(app);
-} else {
-  document.getElementById("firebaseWarning").innerHTML = '<b>Setup needed:</b> connect a Firebase project using the included SETUP.md guide before admin login and uploads will work. The public website layout is ready.';
-}
-const $ = id => document.getElementById(id);
-$("year").textContent = new Date().getFullYear();
-$("adminOpen").onclick = () => $("adminModal").classList.add("open");
-$("adminClose").onclick = () => $("adminModal").classList.remove("open");
-$("adminModal").addEventListener("click",e=>{if(e.target===$("adminModal"))$("adminModal").classList.remove("open")});
-function status(msg){$("status").textContent=msg}
-function escapeHtml(s=""){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-async function loadGallery(){
-  if(!configured)return;
-  try{
-    const snap=await getDocs(query(collection(db,"gallery"),orderBy("createdAt","desc")));
-    const grid=$("galleryGrid");
-    if(snap.empty){grid.innerHTML='<div class="empty"><div class="symbol">▧</div><strong>Gallery coming soon</strong><p>Our latest scrap photos and videos will appear here.</p></div>';return}
-    grid.innerHTML="";
-    snap.forEach(d=>{
-      const x=d.data(), card=document.createElement("article");card.className="media-card";
-      const media=x.type==="video"?`<video controls playsinline preload="metadata" src="${escapeHtml(x.url)}"></video>`:`<img loading="lazy" src="${escapeHtml(x.url)}" alt="${escapeHtml(x.title||"Scrap material")}">`;
-      card.innerHTML=`${media}<div class="media-info"><strong>${escapeHtml(x.title||"Scrap material")}</strong><p>${escapeHtml(x.description||"")}</p></div>`;
-      grid.appendChild(card);
-    });
-  }catch(e){console.error(e);$("galleryGrid").innerHTML='<div class="empty">Gallery is being set up. Please check back soon.</div>'}
-}
-if(configured){
-  onAuthStateChanged(auth,user=>{
-    $("loginArea").classList.toggle("hidden",!!user);
-    $("uploadArea").classList.toggle("hidden",!user);
-    $("firebaseWarning").classList.add("hidden");
-    if(user)loadAdminItems();else $("adminItems").innerHTML="";
-  });
-  $("loginBtn").onclick=async()=>{
-    try{status("Signing in…");await signInWithEmailAndPassword(auth,$("email").value,$("password").value);status("Signed in successfully")}
-    catch(e){status("Sign-in failed. Check your email and password.")}
-  };
-  $("logoutBtn").onclick=async()=>{await signOut(auth);status("Signed out")};
-  $("uploadBtn").onclick=async()=>{
-    const file=$("mediaFile").files[0], title=$("title").value.trim();
-    if(!file||!title){status("Please enter a material name and choose a file.");return}
-    if(!file.type.startsWith("image/")&&!file.type.startsWith("video/")){status("Please select an image or video.");return}
-    if(file.size>100*1024*1024){status("File is too large. Maximum size is 100 MB.");return}
-    try{
-      $("uploadBtn").disabled=true;status("Uploading…");
-      const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
-      const path=`gallery/${Date.now()}_${safeName}`, storageRef=ref(storage,path);
-      await uploadBytes(storageRef,file,{contentType:file.type});
-      const url=await getDownloadURL(storageRef);
-      await addDoc(collection(db,"gallery"),{title,description:$("description").value.trim(),url,path,type:file.type.startsWith("video/")?"video":"image",createdAt:serverTimestamp()});
-      $("title").value="";$("description").value="";$("mediaFile").value="";
-      status("Upload complete. It is now visible in the public gallery.");await loadGallery();await loadAdminItems();
-    }catch(e){console.error(e);status("Upload failed. Check Firebase setup and security rules.")}
-    finally{$("uploadBtn").disabled=false}
-  };
-  async function loadAdminItems(){
-    try{
-      const snap=await getDocs(query(collection(db,"gallery"),orderBy("createdAt","desc")));
-      $("adminItems").innerHTML="<h3>Manage gallery</h3>";
-      snap.forEach(d=>{
-        const x=d.data(), row=document.createElement("div");
-        row.style.cssText="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #e2e9e1";
-        const label=document.createElement("span");label.textContent=x.title||"Untitled";
-        const del=document.createElement("button");del.className="btn danger";del.textContent="Delete";del.style.padding="8px 12px";
-        del.onclick=async()=>{if(!confirm("Delete this gallery item?"))return;try{await deleteDoc(doc(db,"gallery",d.id));await deleteObject(ref(storage,x.path));status("Item deleted.");await loadGallery();await loadAdminItems()}catch(e){status("Could not delete item. Check permissions.")}};
-        row.append(label,del);$("adminItems").appendChild(row);
-      });
-    }catch(e){console.error(e)}
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script>
+const year = document.getElementById("year");
+if (year) year.textContent = new Date().getFullYear();
+
+(async function loadScrapPrices(){
+  const grid = document.getElementById('galleryGrid');
+  if (!grid) return;
+  const url = window.SUPABASE_URL;
+  const key = window.SUPABASE_PUBLISHABLE_KEY;
+  if (!url || !key || url.includes('PASTE_') || key.includes('PASTE_') || !window.supabase) {
+    grid.innerHTML = '<div class="empty"><div class="symbol">▧</div><strong>Prices coming soon</strong><p>Our scrap price list will appear here. Call 8309663007 for enquiries.</p></div>';
+    return;
   }
-  loadGallery();
-}
+  try {
+    const db = window.supabase.createClient(url, key);
+    const {data, error} = await db.from('Scrap_items').select('id,name,price,unit,image_url,created_at').order('created_at', {ascending:false});
+    if (error) throw error;
+    if (!data || !data.length) {
+      grid.innerHTML = '<div class="empty"><div class="symbol">♻</div><strong>No prices published yet</strong><p>Please call 8309663007 for current rates.</p></div>';
+      return;
+    }
+    grid.innerHTML = '';
+    data.forEach(item => {
+      const card = document.createElement('article'); card.className = 'media-card';
+      if (item.image_url) { const img=document.createElement('img'); img.src=item.image_url; img.alt=item.name||'Scrap material'; img.loading='lazy'; card.append(img); }
+      const info=document.createElement('div'); info.className='media-info';
+      const title=document.createElement('strong'); title.textContent=item.name||'Scrap material';
+      const price=document.createElement('p'); price.style.cssText='font-size:18px;font-weight:800;color:#1c6b4c;margin-top:8px';
+      price.textContent='₹'+Number(item.price).toLocaleString('en-IN')+' / '+(item.unit||'kg');
+      const note=document.createElement('p'); note.textContent='Call to confirm today’s rate.';
+      info.append(title,price,note); card.append(info); grid.append(card);
+    });
+  } catch (err) {
+    grid.innerHTML = '<div class="empty"><strong>Price list is temporarily unavailable</strong><p>Please call 8309663007 for enquiries.</p></div>';
+    console.error('Could not load scrap prices:', err);
+  }
+})();
 </script>
 </body></html>
