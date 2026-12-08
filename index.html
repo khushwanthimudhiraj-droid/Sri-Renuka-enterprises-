@@ -1,132 +1,425 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta name="google-site-verification" 
+  <meta name="google-site-verification"
     content="9M49BOSPb77IDDW9Gc_Qr_mQfCtSu-Ll5ouLnLubKe0" />
-<meta charset="UTF-8">
-<meta name="viewport" 
-  content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Sri Renuka Enterprises is a scrap dealer in Hyderabad dealing in all types of scrap materials. Contact us for scrap prices and collection.">
-<title>Sri Renuka Enterprises | Scrap Dealers in Hyderabad</title>
-<style>
-* { box-sizing: border-box; }
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #f4f7f5;
-  color: #24332b;
-}
-header {
-  background: #123d2b;
-  color: white;
-  text-align: center;
-  padding: 40px 15px;
-}
-header h1 { font-size: 30px; }
-nav {
-  background: #20583d;
-  padding: 15px;
-  text-align: center;
-}
-nav a {
-  color: white;
-  text-decoration: none;
-  margin: 10px;
-  font-weight: bold;
-}
-section { padding: 30px 15px; }
-h2 { color: #174a32; text-align: center; }
-.about { text-align: center; line-height: 1.7; }
-#items {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
-  gap: 20px;
-  max-width: 1100px;
-  margin: 20px auto;
-}
-.card {
-  background: white;
-  border-radius: 12px;
-  overflow: hidden;
-  box-shadow: 0 3px 12px #0002;
-}
-.card img {
-  width: 100%;
-  height: 190px;
-  object-fit: cover;
-}
-.details { padding: 15px; }
-.price {
-  color: #168044;
-  font-size: 20px;
-  font-weight: bold;
-}
-.contact {
-  background: #e4eee7;
-  text-align: center;
-  line-height: 1.8;
-}
-.call {
-  display: inline-block;
-  background: #168044;
-  color: white;
-  padding: 12px 24px;
-  border-radius: 7px;
-  text-decoration: none;
-}
-footer {
-  background: #123d2b;
-  color: white;
-  text-align: center;
-  padding: 18px;
-}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sri Renuka Enterprises is a trusted scrap dealer in Hyderabad dealing in all types of scrap materials.">
+  <title>Sri Renuka Enterprises | Scrap Dealers in Hyderabad</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: #102F24;
+      color: #FFF9E9;
+      line-height: 1.7;
+    }
+
+    header {
+      background: #102F24;
+      padding: 22px 6%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      border-bottom: 1px solid #41664F;
+    }
+
+    .brand {
+      color: #FFF9E9;
+      font-size: 23px;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #F5F0DF;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    nav a:hover {
+      color: #B9D9B9;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #102F24, #24543D);
+      padding: 85px 7%;
+      text-align: center;
+    }
+
+    .hero small {
+      color: #C9DEC8;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    .hero h1 {
+      color: #FFF9E9;
+      font-size: clamp(32px, 6vw, 49px);
+      line-height: 1.2;
+      margin: 18px 0;
+    }
+
+    .hero p {
+      max-width: 650px;
+      margin: 0 auto 28px;
+      color: #E4EBDD;
+      font-size: 17px;
+    }
+
+    .button {
+      display: inline-block;
+      background: #DDEBDD;
+      color: #173D2B;
+      text-decoration: none;
+      padding: 13px 27px;
+      border-radius: 7px;
+      font-weight: bold;
+      margin: 5px;
+    }
+
+    .button:hover {
+      background: #FFF9E9;
+    }
+
+    .button-outline {
+      background: transparent;
+      color: #FFF9E9;
+      border: 1px solid #E8F0E5;
+    }
+
+    section {
+      padding: 65px 7%;
+    }
+
+    .section-heading {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    .section-heading small {
+      color: #B9D9B9;
+      font-weight: bold;
+      letter-spacing: 2px;
+    }
+
+    h2 {
+      color: #FFF9E9;
+      font-size: 30px;
+      margin-top: 7px;
+    }
+
+    .about {
+      background: #DDEBDD;
+      color: #365343;
+    }
+
+    .about h2 {
+      color: #173D2B;
+    }
+
+    .about .section-heading small {
+      color: #287348;
+    }
+
+    .about-text {
+      max-width: 750px;
+      margin: auto;
+      text-align: center;
+      font-size: 16px;
+    }
+
+    .features {
+      background: #24543D;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 20px;
+      max-width: 1050px;
+      margin: auto;
+    }
+
+    .feature {
+      background: #102F24;
+      padding: 28px 18px;
+      border: 1px solid #52765D;
+      border-radius: 13px;
+      text-align: center;
+    }
+
+    .feature h3 {
+      color: #FFF9E9;
+      margin-bottom: 10px;
+    }
+
+    .feature p {
+      color: #DCE8DA;
+      font-size: 14px;
+    }
+
+    #scrap {
+      background: #DDEBDD;
+      color: #365343;
+    }
+
+    #scrap h2 {
+      color: #173D2B;
+    }
+
+    #scrap .section-heading small {
+      color: #287348;
+    }
+
+    #scrap .section-heading p {
+      color: #365343;
+    }
+
+    #items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+      max-width: 1100px;
+      margin: 25px auto 0;
+    }
+
+    .card {
+      background: #102F24;
+      border: 1px solid #41664F;
+      border-radius: 13px;
+      overflow: hidden;
+      box-shadow: 0 5px 18px #102F2420;
+      transition: transform 0.2s;
+    }
+
+    .card:nth-child(even) {
+      background: #24543D;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .details {
+      padding: 18px;
+    }
+
+    .details h3 {
+      color: #FFF9E9;
+      font-size: 20px;
+      margin-bottom: 8px;
+    }
+
+    .price {
+      color: #DDEBDD;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    #status {
+      text-align: center;
+      color: #365343;
+      margin: 15px;
+    }
+
+    .contact {
+      background: #102F24;
+      text-align: center;
+    }
+
+    .contact-info {
+      max-width: 620px;
+      margin: auto;
+      background: #24543D;
+      padding: 30px 20px;
+      border-radius: 14px;
+      border: 1px solid #52765D;
+      color: #F5F0DF;
+      line-height: 2;
+    }
+
+    .contact-info strong {
+      color: #FFF9E9;
+    }
+
+    footer {
+      background: #081F17;
+      color: #E8F0E5;
+      text-align: center;
+      padding: 24px 15px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 13px;
+      }
+
+      .hero {
+        padding: 60px 6%;
+      }
+
+      section {
+        padding: 48px 6%;
+      }
+
+      h2 {
+        font-size: 26px;
+      }
+    }
+  </style>
 </head>
+
 <body>
 
 <header>
-<h1>Sri Renuka Enterprises</h1>
-<p>All Types of Scrap Dealers</p>
-<p>Quality Service | Fair Prices | Trusted Business</p>
+  <div class="brand">Sri Renuka Enterprises</div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#scrap">Scrap Items</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#scrap">Scrap Items</a>
-<a href="#contact">Contact</a>
-</nav>
+<section class="hero" id="home">
+  <small>WELCOME TO SRI RENUKA ENTERPRISES</small>
 
-<section id="home">
-<h2>Welcome to Sri Renuka Enterprises</h2>
-<p class="about">
-We deal in all types of scrap materials.
-Contact us for scrap sales, collection and enquiries.
-</p>
+  <h1>Your Trusted Scrap Dealer in Hyderabad</h1>
+
+  <p>
+    We deal in all types of scrap materials.
+    Contact us for scrap sales, collection and enquiries.
+    Quality service and fair prices.
+  </p>
+
+  <a class="button" href="tel:8247566743">Call Now</a>
+
+  <a class="button button-outline" href="#scrap">
+    View Scrap Prices
+  </a>
+</section>
+
+<section class="about" id="about">
+  <div class="section-heading">
+    <small>ABOUT OUR BUSINESS</small>
+    <h2>Who We Are</h2>
+  </div>
+
+  <p class="about-text">
+    Sri Renuka Enterprises is a scrap business in Hyderabad.
+    We deal in all types of scrap materials and provide
+    scrap collection services. Contact us for enquiries
+    and current prices.
+  </p>
+</section>
+
+<section class="features">
+  <div class="section-heading">
+    <small>WHY CHOOSE US</small>
+    <h2>Our Services</h2>
+  </div>
+
+  <div class="feature-grid">
+    <div class="feature">
+      <h3>All Types of Scrap</h3>
+      <p>We deal in different types of scrap materials.</p>
+    </div>
+
+    <div class="feature">
+      <h3>Fair Prices</h3>
+      <p>Contact us to enquire about current scrap prices.</p>
+    </div>
+
+    <div class="feature">
+      <h3>Scrap Collection</h3>
+      <p>Contact us to enquire about scrap collection.</p>
+    </div>
+  </div>
 </section>
 
 <section id="scrap">
-<h2>Our Scrap Items & Prices</h2>
-<p id="status" style="text-align:center">Loading items...</p>
-<div id="items"></div>
+  <div class="section-heading">
+    <small>OUR PRODUCTS</small>
+    <h2>Scrap Items & Prices</h2>
+    <p>Check our available scrap items and prices.</p>
+  </div>
+
+  <p id="status">Loading items...</p>
+  <div id="items"></div>
 </section>
 
-<section id="contact" class="contact">
-<h2>Contact Us</h2>
-<p><b>Phone:</b> 8247566743</p>
-<p><b>Address:</b><br>
-Green Fields Road,<br>
-Opposite Reliance Smart & AMR Banquets,<br>
-Praneeth Colony, Krishna Reddy Pet,<br>
-Hyderabad, Telangana - 502032</p>
-<a class="call" href="tel:8247566743">Call Us</a>
+<section class="contact" id="contact">
+  <div class="section-heading">
+    <small>GET IN TOUCH</small>
+    <h2>Contact Us</h2>
+  </div>
+
+  <div class="contact-info">
+    <p><strong>Business:</strong> Sri Renuka Enterprises</p>
+
+    <p><strong>Phone:</strong> 8247566743</p>
+
+    <p>
+      <strong>Address:</strong><br>
+      Green Fields Road,<br>
+      Opposite Reliance Smart & AMR Banquets,<br>
+      Praneeth Colony, Krishna Reddy Pet,<br>
+      Hyderabad, Telangana - 502032
+    </p>
+
+    <a class="button" href="tel:8247566743">Call Us</a>
+
+    <a class="button button-outline"
+      href="https://www.google.com/maps/search/?api=1&query=Green+Fields+Road+Opposite+Reliance+Smart+AMR+Banquets+Praneeth+Colony+Krishna+Reddy+Pet+Hyderabad+Telangana+502032"
+      target="_blank" rel="noopener">
+      View Location
+    </a>
+  </div>
 </section>
 
 <footer>
-© 2026 Sri Renuka Enterprises. All Rights Reserved.
+  © 2026 Sri Renuka Enterprises. All Rights Reserved.
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
+
 <script>
 async function loadItems() {
   const status = document.getElementById("status");
@@ -134,9 +427,9 @@ async function loadItems() {
 
   try {
     const db = window.supabase.createClient(
-  window.SUPABASE_URL,
-  window.SUPABASE_PUBLISHABLE_KEY
-);
+      window.SUPABASE_URL,
+      window.SUPABASE_PUBLISHABLE_KEY
+    );
 
     const { data, error } = await db
       .from("Scrap_items")
@@ -159,6 +452,7 @@ async function loadItems() {
       card.className = "card";
 
       const imageUrl = item.image_url || "";
+
       if (imageUrl) {
         const img = document.createElement("img");
         img.src = imageUrl;
@@ -174,7 +468,8 @@ async function loadItems() {
 
       const price = document.createElement("p");
       price.className = "price";
-      price.textContent = "₹" + item.price + " / " + (item.unit || "kg");
+      price.textContent =
+        "₹" + item.price + " / " + (item.unit || "kg");
 
       details.appendChild(heading);
       details.appendChild(price);
@@ -183,10 +478,12 @@ async function loadItems() {
     });
 
   } catch (error) {
-    status.textContent = error.message;
+    status.textContent =
+      "Unable to load items. Please try again later.";
     console.error(error);
   }
 }
+
 loadItems();
 </script>
 
