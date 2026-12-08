@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#10251e"><title>Admin | Sri Renuka Enterprises</title>
+<style>
+:root{font-family:Arial,sans-serif;color:#173126;background:#f3f6f1}*{box-sizing:border-box}body{margin:0}.top{background:#10251e;color:#fff;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;gap:12px}.top a{color:#d9efa9}.wrap{max-width:760px;margin:24px auto;padding:0 15px}.card{background:#fff;border:1px solid #dfe8dc;border-radius:16px;padding:20px;margin:16px 0;box-shadow:0 5px 20px #183e2d0c}h1{font-size:25px;margin:0 0 6px}h2{font-size:19px;margin:0 0 15px}.muted{color:#66766d;font-size:13px;line-height:1.6}label{display:block;font-size:13px;font-weight:700;margin:14px 0 6px}input{width:100%;padding:13px;border:1px solid #ccd9cd;border-radius:9px;font:inherit;background:#fff}button,.btn{border:0;border-radius:9px;padding:12px 16px;background:#1c6b4c;color:#fff;font-weight:700;cursor:pointer;font:inherit}button.secondary{background:#e8efe6;color:#234c37}button.danger{background:#fff0ed;color:#9c3326}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.status{min-height:20px;font-size:13px;margin-top:10px;color:#1c6b4c}.item{display:grid;grid-template-columns:82px 1fr auto;gap:12px;align-items:center;border-top:1px solid #e6ece4;padding:12px 0}.item img{width:82px;height:72px;object-fit:cover;border-radius:8px;background:#edf1eb}.item strong{display:block}.item small{color:#65756d}.item button{padding:8px 10px;font-size:12px}.hidden{display:none!important}@media(max-width:520px){.item{grid-template-columns:65px 1fr}.item img{width:65px;height:65px}.item .actions{grid-column:1/-1;margin-top:0}}
+</style></head>
+<body>
+<header class="top"><strong>♻ Sri Renuka Enterprises · Admin</strong><a href="index.html">View website</a></header>
+<main class="wrap">
+<section class="card" id="loginCard"><h1>Admin login</h1><p class="muted">Sign in with the admin email and password you created in Supabase. Customer accounts cannot be created here.</p>
+<label for="email">Admin email</label><input id="email" type="email" autocomplete="username" placeholder="Admin email">
+<label for="password">Password</label><input id="password" type="password" autocomplete="current-password" placeholder="Password">
+<div class="actions"><button id="loginBtn">Log in</button></div><div class="status" id="loginStatus" role="status"></div></section>
+<section class="card hidden" id="dashboard">
+<div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><div><h1>Manage scrap prices</h1><p class="muted">Upload a photo, add a name and price, then publish it to the website.</p></div><button class="secondary" id="logoutBtn">Log out</button></div>
+<form id="itemForm"><input id="itemId" type="hidden">
+<label for="itemName">Scrap item name</label><input id="itemName" required maxlength="80" placeholder="Example: Iron scrap">
+<label for="itemPrice">Price (₹)</label><input id="itemPrice" type="number" required min="0" step="0.01" placeholder="Example: 32">
+<label for="itemUnit">Unit</label><input id="itemUnit" required maxlength="20" value="per kg" placeholder="per kg">
+<label for="itemPhoto">Photo</label><input id="itemPhoto" type="file" accept="image/*">
+<p class="muted">Images only. Supabase Free currently allows up to 50 MB per file; smaller photos load faster.</p>
+<div class="actions"><button type="submit" id="saveBtn">Publish item</button><button type="button" class="secondary" id="cancelEdit">Clear</button></div>
+<div class="status" id="formStatus" role="status"></div></form>
+<h2 style="margin-top:25px">Published items</h2><div id="itemsList"><p class="muted">Loading items…</p></div>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script>
+<script>
+(() => {
+ const TABLE='Scrap_items', BUCKET='scrap-photos';
+ const $=id=>document.getElementById(id);
+ const loginCard=$('loginCard'), dashboard=$('dashboard');
+ let client=null, currentUser=null, rows=[];
+ const configReady=window.SUPABASE_URL && window.SUPABASE_PUBLISHABLE_KEY && !window.SUPABASE_URL.includes('PASTE_') && !window.SUPABASE_PUBLISHABLE_KEY.includes('PASTE_');
+ if(!configReady || !window.supabase){$('loginStatus').textContent='Setup needed: add your Supabase Project URL and Publishable key in config.js.';$('loginBtn').disabled=true;return;}
+ client=window.supabase.createClient(window.SUPABASE_URL,window.SUPABASE_PUBLISHABLE_KEY);
+ function status(id,msg,isError=false){$(id).textContent=msg;$(id).style.color=isError?'#a13d2b':'#1c6b4c';}
+ function show(user){currentUser=user;loginCard.classList.toggle('hidden',!!user);dashboard.classList.toggle('hidden',!user);if(user)loadItems();}
+ async function loadItems(){
+  $('itemsList').innerHTML='<p class="muted">Loading…</p>';
+  const {data,error}=await client.from(TABLE).select('*').order('created_at',{ascending:false});
+  if(error){$('itemsList').textContent='Could not load items: '+error.message;return;}
+  rows=data||[];renderRows();
+ }
+ function renderRows(){
+  const host=$('itemsList');host.innerHTML='';
+  if(!rows.length){host.innerHTML='<p class="muted">No prices published yet.</p>';return;}
+  rows.forEach(row=>{
+   const el=document.createElement('div');el.className='item';
+   const img=document.createElement('img');img.src=row.image_url||'';img.alt=row.name||'Scrap item';
+   const info=document.createElement('div');const name=document.createElement('strong');name.textContent=row.name||'Scrap item';const price=document.createElement('small');price.textContent='₹'+Number(row.price).toLocaleString('en-IN')+' / '+(row.unit||'kg');info.append(name,price);
+   const actions=document.createElement('div');actions.className='actions';const edit=document.createElement('button');edit.className='secondary';edit.textContent='Edit';edit.onclick=()=>startEdit(row);const del=document.createElement('button');del.className='danger';del.textContent='Delete';del.onclick=()=>deleteRow(row);actions.append(edit,del);el.append(img,info,actions);host.append(el);
+  });
+ }
+ $('loginBtn').addEventListener('click',async()=>{status('loginStatus','Signing in…');const {data,error}=await client.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error){status('loginStatus',error.message,true);return;}status('loginStatus','Signed in.');show(data.user);});
+ $('logoutBtn').onclick=async()=>{await client.auth.signOut();show(null);};
+ $('cancelEdit').onclick=()=>{ $('itemForm').reset();$('itemId').value='';$('itemUnit').value='per kg';$('saveBtn').textContent='Publish item';status('formStatus','');};
+ function startEdit(row){$('itemId').value=row.id;$('itemName').value=row.name||'';$('itemPrice').value=row.price;$('itemUnit').value=row.unit||'per kg';$('itemPhoto').value='';$('saveBtn').textContent='Save changes';status('formStatus','Editing '+row.name+'. Choose a new photo only if you want to replace the current one.');window.scrollTo({top:0,behavior:'smooth'});}
+ function pathFromPublicUrl(url){try{const marker='/storage/v1/object/public/'+BUCKET+'/';const i=url.indexOf(marker);return i>=0?decodeURIComponent(url.slice(i+marker.length)):null;}catch{return null;}}
+ $('itemForm').addEventListener('submit',async e=>{
+  e.preventDefault();if(!currentUser){status('formStatus','Please log in again.',true);return;}
+  const id=$('itemId').value;const file=$('itemPhoto').files[0];let imageUrl=rows.find(r=>String(r.id)===id)?.image_url||null;let uploadedPath=null;
+  if(file){if(!file.type.startsWith('image/')){status('formStatus','Please choose an image file.',true);return;}if(file.size>50*1024*1024){status('formStatus','This image is over 50 MB. Choose a smaller photo.',true);return;}
+   const safe=file.name.replace(/[^a-zA-Z0-9._-]/g,'-');uploadedPath=currentUser.id+'/'+Date.now()+'-'+safe;
+   status('formStatus','Uploading photo…');const {error:upErr}=await client.storage.from(BUCKET).upload(uploadedPath,file,{upsert:false,contentType:file.type});if(upErr){status('formStatus','Photo upload failed: '+upErr.message,true);return;}imageUrl=client.storage.from(BUCKET).getPublicUrl(uploadedPath).data.publicUrl;
+  }
+  const payload={name:$('itemName').value.trim(),price:Number($('itemPrice').value),unit:$('itemUnit').value.trim(),image_url:imageUrl};
+  status('formStatus','Saving price…');let result;
+  if(id) result=await client.from(TABLE).update(payload).eq('id',id);
+  else result=await client.from(TABLE).insert(payload);
+  if(result.error){status('formStatus','Could not save: '+result.error.message,true);return;}
+  $('itemForm').reset();$('itemId').value='';$('itemUnit').value='per kg';$('saveBtn').textContent='Publish item';status('formStatus','Published successfully.');await loadItems();
+ });
+ async function deleteRow(row){if(!confirm('Delete '+row.name+' from the public price list?'))return;const {error}=await client.from(TABLE).delete().eq('id',row.id);if(error){status('formStatus','Delete failed: '+error.message,true);return;}const path=row.image_url&&pathFromPublicUrl(row.image_url);if(path){const {error:storageError}=await client.storage.from(BUCKET).remove([path]);if(storageError)status('formStatus','Item deleted, but its old photo could not be removed: '+storageError.message,true);else status('formStatus','Item and photo deleted.');}await loadItems();}
+ client.auth.getSession().then(({data})=>show(data.session?.user||null));
+ client.auth.onAuthStateChange((_event,session)=>{show(session?.user||null);});
+})();
+</script></body></html>
