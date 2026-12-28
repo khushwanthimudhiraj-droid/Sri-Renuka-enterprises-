@@ -85,6 +85,14 @@
     nav a { text-decoration: none; font-size: 13px; font-weight: 700; color: #f5f0df; }
     nav a:hover { color: #b9d9b9; }
     .nav-call { background: var(--mint); color: var(--forest); padding: 8px 14px; border-radius: 7px; }
+    .whatsapp-float {
+      position: fixed; right: 18px; bottom: 20px; z-index: 30;
+      display: inline-flex; align-items: center; gap: 9px;
+      background: #168b4b; color: #fff; text-decoration: none;
+      padding: 13px 17px; border-radius: 999px; font-weight: 800;
+      box-shadow: 0 8px 24px rgba(0,0,0,.22); font-size: 14px;
+    }
+    .whatsapp-float:hover { background: #116f3b; }
     .hero {
       color: var(--cream);
       background:
@@ -214,6 +222,7 @@
       <a href="#scrap">Scrap Rates</a>
       <a href="#location">Location</a>
       <a href="#contact" class="nav-call">Contact</a>
+      <a href="https://wa.me/918247566743?text=Hello%20Sri%20Renuka%20Enterprises%2C%20I%20want%20to%20enquire%20about%20scrap." target="_blank" rel="noopener">WhatsApp</a>
     </nav>
   </div>
 </header>
@@ -325,21 +334,22 @@
         <p><strong>Address:</strong><br>Green Fields Road,<br>Praneeth Colony, Krishna Reddy Pet,<br>Hyderabad, Telangana - 502032</p>
         <div class="actions">
           <a class="button button-dark" href="tel:8247566743">Call Us</a>
-          <a class="button button-dark" href="https://maps.app.goo.gl/Xk2edyFRJUYTkzxT6?g_st=ac" target="_blank" rel="noopener">View Location</a>
+          <a class="button button-dark" href="https://www.google.com/maps/search/?api=1&query=Sri+Renuka+Enterprises%2C+Green+Fields+Road%2C+Praneeth+Colony%2C+Krishna+Reddy+Pet%2C+Hyderabad%2C+Telangana+502032" target="_blank" rel="noopener">View Location</a>
         </div>
       </div>
       <div class="map-card" id="location">
         <h3>Find Us</h3>
         <p>Sri Renuka Enterprises, Krishna Reddy Pet, Hyderabad.</p>
         <iframe
-          src="https://maps.google.com/maps?q=Reliance%20Smart%20AMR%20Banquets%20Krishna%20Reddy%20Pet%20Hyderabad%20Telangana&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          src="https://maps.google.com/maps?q=Sri%20Renuka%20Enterprises%2C%20Green%20Fields%20Road%2C%20Praneeth%20Colony%2C%20Krishna%20Reddy%20Pet%2C%20Hyderabad%2C%20Telangana%20502032&t=&z=16&ie=UTF8&iwloc=&output=embed"
           loading="lazy" allowfullscreen title="Map showing Sri Renuka Enterprises area"></iframe>
-        <a class="button button-dark" href="https://maps.app.goo.gl/jhDXuC32SLyjki8j8?g_st=ac" target="_blank" rel="noopener">Get Directions</a>
+        <a class="button button-dark" href="https://www.google.com/maps/search/?api=1&query=Sri+Renuka+Enterprises%2C+Green+Fields+Road%2C+Praneeth+Colony%2C+Krishna+Reddy+Pet%2C+Hyderabad%2C+Telangana+502032" target="_blank" rel="noopener">Get Directions</a>
       </div>
     </div>
   </div>
 </section>
 
+<a class="whatsapp-float" href="https://wa.me/918247566743?text=Hello%20Sri%20Renuka%20Enterprises%2C%20I%20want%20to%20enquire%20about%20scrap." target="_blank" rel="noopener" aria-label="Chat with Sri Renuka Enterprises on WhatsApp">WhatsApp Enquiry</a>
 <footer>© 2026 Sri Renuka Enterprises. All Rights Reserved.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
