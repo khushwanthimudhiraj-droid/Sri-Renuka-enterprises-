@@ -48,450 +48,299 @@
   </script>
 
   <style>
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
+    :root {
+      --forest: #102f24;
+      --forest-2: #1b4934;
+      --green: #2f7650;
+      --mint: #dcebdd;
+      --cream: #fff9e9;
+      --ink: #243b2e;
+      --muted: #5c6d61;
+      --line: #d7e2d8;
+      --white: #ffffff;
     }
-
-    html {
-      scroll-behavior: smooth;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
     body {
-      font-family: Arial, sans-serif;
-      background: #102F24;
-      color: #FFF9E9;
-      line-height: 1.7;
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.65;
     }
-
-    header {
-      background: #102F24;
-      padding: 22px 6%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 15px;
-      border-bottom: 1px solid #41664F;
+    a { color: inherit; }
+    .site-header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(16,47,36,.97);
+      color: var(--cream);
+      border-bottom: 1px solid rgba(255,255,255,.12);
+      box-shadow: 0 5px 22px rgba(0,0,0,.12);
     }
-
-    .brand {
-      color: #FFF9E9;
-      font-size: 23px;
-      font-weight: bold;
+    .header-inner {
+      max-width: 1180px; margin: auto; padding: 14px 5%;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
     }
-
-    nav {
-      display: flex;
-      gap: 20px;
-      flex-wrap: wrap;
-    }
-
-    nav a {
-      color: #F5F0DF;
-      text-decoration: none;
-      font-weight: bold;
-      font-size: 14px;
-    }
-
-    nav a:hover {
-      color: #B9D9B9;
-    }
-
+    .brand { font-size: 20px; font-weight: 800; letter-spacing: .2px; }
+    .brand span { display: block; color: #b9d9b9; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; }
+    nav { display: flex; flex-wrap: wrap; align-items: center; gap: 19px; }
+    nav a { text-decoration: none; font-size: 13px; font-weight: 700; color: #f5f0df; }
+    nav a:hover { color: #b9d9b9; }
+    .nav-call { background: var(--mint); color: var(--forest); padding: 8px 14px; border-radius: 7px; }
     .hero {
-      background: linear-gradient(135deg, #102F24, #24543D);
-      padding: 85px 7%;
-      text-align: center;
-    }
-
-    .hero small {
-      color: #C9DEC8;
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
-
-    .hero h1 {
-      color: #FFF9E9;
-      font-size: clamp(32px, 6vw, 49px);
-      line-height: 1.2;
-      margin: 18px 0;
-    }
-
-    .hero p {
-      max-width: 650px;
-      margin: 0 auto 28px;
-      color: #E4EBDD;
-      font-size: 17px;
-    }
-
-    .button {
-      display: inline-block;
-      background: #DDEBDD;
-      color: #173D2B;
-      text-decoration: none;
-      padding: 13px 27px;
-      border-radius: 7px;
-      font-weight: bold;
-      margin: 5px;
-    }
-
-    .button:hover {
-      background: #FFF9E9;
-    }
-
-    .button-outline {
-      background: transparent;
-      color: #FFF9E9;
-      border: 1px solid #E8F0E5;
-    }
-
-    section {
-      padding: 65px 7%;
-    }
-
-    .section-heading {
-      text-align: center;
-      margin-bottom: 30px;
-    }
-
-    .section-heading small {
-      color: #B9D9B9;
-      font-weight: bold;
-      letter-spacing: 2px;
-    }
-
-    h2 {
-      color: #FFF9E9;
-      font-size: 30px;
-      margin-top: 7px;
-    }
-
-    .about {
-      background: #DDEBDD;
-      color: #365343;
-    }
-
-    .about h2 {
-      color: #173D2B;
-    }
-
-    .about .section-heading small {
-      color: #287348;
-    }
-
-    .about-text {
-      max-width: 750px;
-      margin: auto;
-      text-align: center;
-      font-size: 16px;
-    }
-
-    .features {
-      background: #24543D;
-    }
-
-    .feature-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 20px;
-      max-width: 1050px;
-      margin: auto;
-    }
-
-    .feature {
-      background: #102F24;
-      padding: 28px 18px;
-      border: 1px solid #52765D;
-      border-radius: 13px;
-      text-align: center;
-    }
-
-    .feature h3 {
-      color: #FFF9E9;
-      margin-bottom: 10px;
-    }
-
-    .feature p {
-      color: #DCE8DA;
-      font-size: 14px;
-    }
-
-    #scrap {
-      background: #DDEBDD;
-      color: #365343;
-    }
-
-    #scrap h2 {
-      color: #173D2B;
-    }
-
-    #scrap .section-heading small {
-      color: #287348;
-    }
-
-    #scrap .section-heading p {
-      color: #365343;
-    }
-
-    #items {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 22px;
-      max-width: 1100px;
-      margin: 25px auto 0;
-    }
-
-    .card {
-      background: #102F24;
-      border: 1px solid #41664F;
-      border-radius: 13px;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 85% 20%, rgba(185,217,185,.18), transparent 26%),
+        linear-gradient(125deg, #0d281e 0%, #16432e 58%, #286044 100%);
+      padding: 88px 6% 82px;
       overflow: hidden;
-      box-shadow: 0 5px 18px #102F2420;
-      transition: transform 0.2s;
     }
-
-    .card:nth-child(even) {
-      background: #24543D;
+    .hero-inner {
+      max-width: 1180px; margin: auto;
+      display: grid; grid-template-columns: 1.25fr .75fr; gap: 45px; align-items: center;
     }
-
-    .card:hover {
-      transform: translateY(-5px);
+    .eyebrow { color: #bfe0bf; font-size: 12px; font-weight: 800; letter-spacing: 2.2px; text-transform: uppercase; }
+    .hero h1 { font-size: clamp(35px, 5.5vw, 59px); line-height: 1.12; margin: 17px 0; max-width: 720px; }
+    .hero h1 em { color: #c7e3c6; font-style: normal; }
+    .hero p { max-width: 620px; color: #e4edde; font-size: 17px; margin-bottom: 25px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 11px; }
+    .button {
+      display: inline-flex; justify-content: center; align-items: center;
+      text-decoration: none; padding: 12px 20px; border-radius: 7px;
+      font-weight: 800; font-size: 14px; border: 1px solid transparent;
+      transition: transform .18s, background .18s;
     }
-
-    .card img {
-      width: 100%;
-      height: 200px;
-      object-fit: cover;
-      display: block;
+    .button:hover { transform: translateY(-2px); }
+    .button-primary { background: var(--mint); color: var(--forest); }
+    .button-secondary { color: var(--cream); border-color: rgba(255,255,255,.55); }
+    .hero-panel {
+      border: 1px solid rgba(255,255,255,.2); border-radius: 20px;
+      background: rgba(255,255,255,.08); padding: 28px;
+      box-shadow: 0 18px 50px rgba(0,0,0,.14);
     }
-
-    .details {
-      padding: 18px;
+    .hero-panel .panel-icon { font-size: 42px; margin-bottom: 10px; }
+    .hero-panel h2 { font-size: 22px; color: var(--cream); margin-bottom: 8px; }
+    .hero-panel p { font-size: 14px; margin: 0; color: #e0ecdf; }
+    .trust-strip { background: #e5efe4; border-bottom: 1px solid #d5e2d5; }
+    .trust-inner {
+      max-width: 1180px; margin: auto; padding: 17px 5%;
+      display: grid; grid-template-columns: repeat(3,1fr); gap: 15px; text-align: center;
     }
-
-    .details h3 {
-      color: #FFF9E9;
-      font-size: 20px;
-      margin-bottom: 8px;
+    .trust-inner strong { display: block; color: var(--forest); font-size: 14px; }
+    .trust-inner span { display: block; color: var(--muted); font-size: 12px; }
+    section { padding: 72px 6%; }
+    .section-inner { max-width: 1100px; margin: auto; }
+    .section-heading { text-align: center; margin: 0 auto 34px; max-width: 720px; }
+    .section-heading small { color: var(--green); font-size: 11px; font-weight: 800; letter-spacing: 2px; }
+    .section-heading h2 { color: var(--forest); font-size: clamp(27px,4vw,36px); line-height: 1.2; margin: 8px 0 10px; }
+    .section-heading p { color: var(--muted); font-size: 15px; }
+    .about-section { background: var(--white); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 35px; align-items: center; }
+    .about-copy h3 { color: var(--forest); font-size: 23px; margin-bottom: 12px; }
+    .about-copy p { color: var(--muted); margin-bottom: 12px; }
+    .about-highlight {
+      background: var(--mint); border-left: 5px solid var(--green);
+      border-radius: 12px; padding: 27px;
     }
-
-    .price {
-      color: #DDEBDD;
-      font-size: 22px;
-      font-weight: bold;
+    .about-highlight strong { display: block; color: var(--forest); font-size: 19px; margin-bottom: 8px; }
+    .about-highlight p { color: #476151; font-size: 14px; }
+    .services-section { background: #edf4ed; }
+    .service-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .service-card {
+      background: var(--white); border: 1px solid var(--line); border-radius: 13px;
+      padding: 25px 22px; box-shadow: 0 7px 24px rgba(16,47,36,.045);
     }
-
-    #status {
-      text-align: center;
-      color: #365343;
-      margin: 15px;
+    .service-icon { font-size: 27px; margin-bottom: 10px; }
+    .service-card h3 { color: var(--forest); font-size: 17px; margin-bottom: 7px; }
+    .service-card p { color: var(--muted); font-size: 13px; }
+    .scrap-section { background: var(--cream); }
+    #items {
+      display: grid; grid-template-columns: repeat(auto-fit,minmax(215px,1fr));
+      gap: 20px; margin: 28px auto 0;
     }
-
-    .contact {
-      background: #102F24;
-      text-align: center;
+    .card {
+      overflow: hidden; background: var(--white); border: 1px solid var(--line);
+      border-radius: 13px; box-shadow: 0 8px 25px rgba(16,47,36,.07);
+      transition: transform .2s, box-shadow .2s;
     }
-
-    .contact-info {
-      max-width: 620px;
-      margin: auto;
-      background: #24543D;
-      padding: 30px 20px;
-      border-radius: 14px;
-      border: 1px solid #52765D;
-      color: #F5F0DF;
-      line-height: 2;
-    }
-
-    .contact-info strong {
-      color: #FFF9E9;
-    }
-
-    footer {
-      background: #081F17;
-      color: #E8F0E5;
-      text-align: center;
-      padding: 24px 15px;
-      font-size: 14px;
-    }
-
-    @media (max-width: 600px) {
-      header {
-        justify-content: center;
-        text-align: center;
-      }
-
-      nav {
-        justify-content: center;
-        gap: 13px;
-      }
-
-      .hero {
-        padding: 60px 6%;
-      }
-
-      section {
-        padding: 48px 6%;
-      }
-
-      h2 {
-        font-size: 26px;
-      }
+    .card:hover { transform: translateY(-4px); box-shadow: 0 13px 30px rgba(16,47,36,.12); }
+    .card img { width: 100%; height: 205px; object-fit: cover; display: block; background: #e5eee5; }
+    .details { padding: 17px; }
+    .details h3 { color: var(--forest); font-size: 18px; margin-bottom: 5px; }
+    .price { color: var(--green); font-size: 21px; font-weight: 800; }
+    #status { text-align: center; color: var(--muted); margin: 16px; }
+    .steps-section { background: var(--forest); color: var(--cream); }
+    .steps-section .section-heading h2 { color: var(--cream); }
+    .steps-section .section-heading p { color: #d5e4d5; }
+    .steps-section .section-heading small { color: #b9d9b9; }
+    .steps-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+    .step { border: 1px solid rgba(255,255,255,.18); border-radius: 12px; padding: 23px; background: rgba(255,255,255,.06); }
+    .step-number { color: #bfe0bf; font-weight: 900; font-size: 13px; letter-spacing: 1px; }
+    .step h3 { margin: 8px 0; font-size: 17px; }
+    .step p { color: #d9e6d8; font-size: 13px; }
+    .cta-section { background: var(--mint); text-align: center; }
+    .cta-section h2 { color: var(--forest); font-size: clamp(26px,4vw,35px); margin-bottom: 8px; }
+    .cta-section p { color: #4e6655; margin: 0 auto 20px; max-width: 650px; }
+    .contact-section { background: var(--white); }
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 22px; align-items: stretch; }
+    .contact-card, .map-card { background: #f4f8f3; border: 1px solid var(--line); border-radius: 14px; padding: 25px; }
+    .contact-card h3, .map-card h3 { color: var(--forest); margin-bottom: 12px; }
+    .contact-card p { color: var(--muted); margin: 9px 0; }
+    .contact-card strong { color: var(--forest); }
+    .contact-card .actions { margin-top: 19px; }
+    .button-dark { background: var(--forest); color: var(--cream); }
+    .map-card iframe { width: 100%; height: 310px; border: 0; border-radius: 9px; margin: 8px 0 13px; }
+    footer { background: #081f17; color: #e8f0e5; text-align: center; padding: 24px 15px; font-size: 13px; }
+    @media (max-width: 760px) {
+      .header-inner { flex-direction: column; gap: 9px; padding: 12px 4%; }
+      nav { justify-content: center; gap: 11px 15px; }
+      nav a { font-size: 12px; }
+      .hero { padding: 62px 6%; }
+      .hero-inner, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+      .hero-panel { max-width: 520px; }
+      .service-grid, .steps-grid { grid-template-columns: 1fr; }
+      .trust-inner { grid-template-columns: 1fr; gap: 9px; }
+      section { padding: 55px 6%; }
     }
   </style>
 </head>
 
 <body>
-
-<header>
-  <div class="brand">Sri Renuka Enterprises</div>
-
-  <nav>
-  <a href="#home">Home</a>
-  <a href="#about">About</a>
-  <a href="#scrap">Scrap Items</a>
-  <a href="#contact">Contact</a>
-  </nav>
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">Sri Renuka Enterprises<span>Scrap Buyers · Hyderabad</span></div>
+    <nav aria-label="Main navigation">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#scrap">Scrap Rates</a>
+      <a href="#location">Location</a>
+      <a href="#contact" class="nav-call">Contact</a>
+    </nav>
+  </div>
 </header>
 
-
-  
 <section class="hero" id="home">
-  <small>WELCOME TO SRI RENUKA ENTERPRISES</small>
-
-  <h1>Your Trusted Scrap Dealer in Hyderabad</h1>
-
-  <p>
-    We deal in all types of scrap materials.
-    Contact us for scrap sales, collection and enquiries.
-    Quality service and fair prices.
-  </p>
-
-  <a class="button" href="tel:8247566743">Call Now</a>
-
-  <a class="button button-outline" href="#scrap">
-    View Scrap Prices
-  </a>
-</section>
-
-<section class="about" id="about">
-  <div class="section-heading">
-    <small>ABOUT OUR BUSINESS</small>
-    <h2>Who We Are</h2>
-  </div>
-
-  <p class="about-text">
-    Sri Renuka Enterprises is a scrap business in Hyderabad.
-    We deal in all types of scrap materials and provide
-    scrap collection services. Contact us for enquiries
-    and current prices.
-  </p>
-</section>
-
-<section class="features">
-  <div class="section-heading">
-    <small>WHY CHOOSE US</small>
-    <h2>Our Services</h2>
-  </div>
-
-  <div class="feature-grid">
-    <div class="feature">
-      <h3>All Types of Scrap</h3>
-      <p>We deal in different types of scrap materials.</p>
+  <div class="hero-inner">
+    <div>
+      <div class="eyebrow">Welcome to Sri Renuka Enterprises</div>
+      <h1>Your Local Partner for <em>Scrap Buying</em> in Hyderabad</h1>
+      <p>We deal in all types of scrap materials. Contact us for scrap sales, collection enquiries and current prices.</p>
+      <div class="actions">
+        <a class="button button-primary" href="tel:8247566743">Call Now: 8247566743</a>
+        <a class="button button-secondary" href="#scrap">View Scrap Items & Prices</a>
+      </div>
     </div>
-
-    <div class="feature">
-      <h3>Fair Prices</h3>
-      <p>Contact us to enquire about current scrap prices.</p>
-    </div>
-
-    <div class="feature">
-      <h3>Scrap Collection</h3>
-      <p>Contact us to enquire about scrap collection.</p>
+    <div class="hero-panel">
+      <div class="panel-icon" aria-hidden="true">♻️</div>
+      <h2>Give your scrap a new purpose</h2>
+      <p>Get in touch with our team to discuss the scrap materials you have and arrange the next steps.</p>
     </div>
   </div>
 </section>
 
-<section id="scrap">
-  <div class="section-heading">
-    <small>OUR PRODUCTS</small>
-    <h2>Scrap Items & Prices</h2>
-    <p>Check our available scrap items and prices.</p>
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div><strong>All Types of Scrap</strong><span>Enquire about different scrap materials</span></div>
+    <div><strong>Price Enquiries</strong><span>Contact us for current rates</span></div>
+    <div><strong>Collection Enquiries</strong><span>Ask about scrap pickup arrangements</span></div>
   </div>
+</div>
 
-  <p id="status">Loading items...</p>
-  <div id="items"></div>
-</section>
-
-<section class="contact" id="contact">
-  <div class="section-heading">
-    <small>GET IN TOUCH</small>
-    <h2>Contact Us</h2>
-  </div>
-
-  <div class="contact-info">
-    <p><strong>Business:</strong> Sri Renuka Enterprises</p>
-
-    <p><strong>Phone:</strong> 8247566743</p>
-
-    <p>
-      <strong>Address:</strong><br>
-      Green Fields Road,<br>
-      Sri renuka enterprises,<br>
-      Praneeth Colony, Krishna Reddy Pet,<br>
-      Hyderabad, Telangana - 502032
-    </p>
-
-    <a class="button" href="tel:8247566743">Call Us</a>
-
-    <a class="button button-outline"
-      href="https://maps.app.goo.gl/Xk2edyFRJUYTkzxT6?g_st=ac"
-      target="_blank" rel="noopener">
-      View Location
-    </a>
+<section class="about-section" id="about">
+  <div class="section-inner about-grid">
+    <div class="about-copy">
+      <div class="eyebrow">About our business</div>
+      <h3>Who We Are</h3>
+      <p>Sri Renuka Enterprises is a scrap business based in Krishna Reddy Pet, Hyderabad.</p>
+      <p>We deal in all types of scrap materials and provide scrap collection services. Contact us to discuss your scrap materials and enquire about current prices.</p>
+    </div>
+    <div class="about-highlight">
+      <strong>Simple and straightforward scrap enquiries</strong>
+      <p>Call us with the type of scrap you have. We can discuss the material, current price and collection arrangements with you.</p>
+    </div>
   </div>
 </section>
-<!-- LOCATION SECTION -->
-<section id="location" class="location-section">
 
-  <div class="section-heading">
-    <small>FIND US</small>
-    <h2>Our Location</h2>
+<section class="services-section" id="services">
+  <div class="section-inner">
+    <div class="section-heading">
+      <small>WHAT WE DO</small>
+      <h2>Scrap Buying Services</h2>
+      <p>Get in touch with us for details about the scrap materials you want to sell.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card"><div class="service-icon" aria-hidden="true">♻️</div><h3>All Types of Scrap</h3><p>Enquire with us about the different scrap materials you have.</p></div>
+      <div class="service-card"><div class="service-icon" aria-hidden="true">₹</div><h3>Current Scrap Prices</h3><p>Contact us to check the latest price for your scrap material.</p></div>
+      <div class="service-card"><div class="service-icon" aria-hidden="true">🚚</div><h3>Scrap Collection</h3><p>Ask us about collection availability and pickup arrangements.</p></div>
+    </div>
   </div>
-
-  <div class="location-info">
-    <h3>Sri Renuka Enterprises</h3>
-
-    <p>
-      Green Fields Road,<br>
-      Sri renuka enterprises,<br>
-      Praneeth Colony, Krishna Reddy Pet,<br>
-      Hyderabad, Telangana - 502032
-    </p>
-
-    <iframe
-      src="https://maps.google.com/maps?q=Reliance%20Smart%20AMR%20Banquets%20Krishna%20Reddy%20Pet%20Hyderabad%20Telangana&t=&z=15&ie=UTF8&iwloc=&output=embed"
-      width="100%"
-      height="350"
-      style="border:0; border-radius:12px;"
-      loading="lazy"
-      allowfullscreen>
-    </iframe>
-
-    <a class="button"
-       href="https://maps.app.goo.gl/jhDXuC32SLyjki8j8?g_st=ac"
-       target="_blank"
-       rel="noopener">
-      Get Directions
-    </a>
-  </div>
-
 </section>
-  
-<footer>
-  © 2026 Sri Renuka Enterprises. All Rights Reserved.
-</footer>
+
+<section class="scrap-section" id="scrap">
+  <div class="section-inner">
+    <div class="section-heading">
+      <small>OUR SCRAP ITEMS</small>
+      <h2>Available Scrap Items & Prices</h2>
+      <p>Browse the scrap items and prices currently shared by Sri Renuka Enterprises.</p>
+    </div>
+    <p id="status">Loading items...</p>
+    <div id="items"></div>
+  </div>
+</section>
+
+<section class="steps-section">
+  <div class="section-inner">
+    <div class="section-heading">
+      <small>HOW TO GET STARTED</small>
+      <h2>Enquire in 3 Simple Steps</h2>
+      <p>Contact us to discuss your scrap and understand the next steps.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step"><div class="step-number">STEP 01</div><h3>Contact Us</h3><p>Call us and tell us which scrap materials you want to sell.</p></div>
+      <div class="step"><div class="step-number">STEP 02</div><h3>Discuss the Details</h3><p>Share the material details and enquire about the current price.</p></div>
+      <div class="step"><div class="step-number">STEP 03</div><h3>Discuss Collection</h3><p>Ask about pickup availability and agree on the next steps.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="section-inner">
+    <h2>Have Scrap to Sell?</h2>
+    <p>Contact Sri Renuka Enterprises for scrap price and collection enquiries in Hyderabad.</p>
+    <a class="button button-dark" href="tel:8247566743">Call 8247566743</a>
+  </div>
+</section>
+
+<section class="contact-section" id="contact">
+  <div class="section-inner">
+    <div class="section-heading">
+      <small>GET IN TOUCH</small>
+      <h2>Contact Sri Renuka Enterprises</h2>
+      <p>Call us for scrap sales, current prices and collection enquiries.</p>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <h3>Business Details</h3>
+        <p><strong>Business:</strong> Sri Renuka Enterprises</p>
+        <p><strong>Phone:</strong> 8247566743</p>
+        <p><strong>Address:</strong><br>Green Fields Road,<br>Praneeth Colony, Krishna Reddy Pet,<br>Hyderabad, Telangana - 502032</p>
+        <div class="actions">
+          <a class="button button-dark" href="tel:8247566743">Call Us</a>
+          <a class="button button-dark" href="https://maps.app.goo.gl/Xk2edyFRJUYTkzxT6?g_st=ac" target="_blank" rel="noopener">View Location</a>
+        </div>
+      </div>
+      <div class="map-card" id="location">
+        <h3>Find Us</h3>
+        <p>Sri Renuka Enterprises, Krishna Reddy Pet, Hyderabad.</p>
+        <iframe
+          src="https://maps.google.com/maps?q=Reliance%20Smart%20AMR%20Banquets%20Krishna%20Reddy%20Pet%20Hyderabad%20Telangana&t=&z=15&ie=UTF8&iwloc=&output=embed"
+          loading="lazy" allowfullscreen title="Map showing Sri Renuka Enterprises area"></iframe>
+        <a class="button button-dark" href="https://maps.app.goo.gl/jhDXuC32SLyjki8j8?g_st=ac" target="_blank" rel="noopener">Get Directions</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Sri Renuka Enterprises. All Rights Reserved.</footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
