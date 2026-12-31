@@ -357,55 +357,91 @@
 <script src="config.js"></script>
 
 <script>
+
 async function loadItems() {
   const status = document.getElementById("status");
   const container = document.getElementById("items");
 
+  const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vROPUwFyyMCX9HfjrPg3gbUCo5xeTIfCvL-Tu9m4ucjsolrEu2_E_aJ27ks1EIDWNb0vsx5PjXzftst/pub?gid=0&single=true&output=csv";
+
   try {
-    const db = window.supabase.createClient(
-      window.SUPABASE_URL,
-      window.SUPABASE_PUBLISHABLE_KEY
-    );
+    status.textContent = "Updating scrap prices...";
 
-    const { data, error } = await db
-      .from("Scrap_items")
-      .select("*")
-      .order("created_at", { ascending: false });
+    const response = await fetch(sheetURL + "&t=" + Date.now());
 
-    if (error) throw error;
+    if (!response.ok) {
+      throw new Error("Unable to fetch Google Sheet");
+    }
+
+    const csv = await response.text();
+
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let value = "";
+      let quoted = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const char = text[i];
+
+        if (char === '"') {
+          if (quoted && text[i + 1] === '"') {
+            value += '"';
+            i++;
+          } else {
+            quoted = !quoted;
+          }
+        } else if (char === "," && !quoted) {
+          row.push(value.trim());
+          value = "";
+        } else if ((char === "\n" || char === "\r") && !quoted) {
+          if (char === "\r" && text[i + 1] === "\n") i++;
+          row.push(value.trim());
+          if (row.some(cell => cell !== "")) rows.push(row);
+          row = [];
+          value = "";
+        } else {
+          value += char;
+        }
+      }
+
+      row.push(value.trim());
+      if (row.some(cell => cell !== "")) rows.push(row);
+
+      return rows;
+    }
+
+    const rows = parseCSV(csv);
+    const data = rows.slice(1);
 
     container.innerHTML = "";
 
-    if (!data || data.length === 0) {
-      status.textContent = "No scrap items added yet.";
+    if (data.length === 0) {
+      status.textContent = "No scrap items available.";
       return;
     }
 
-    status.textContent = "";
-
     data.forEach(item => {
+      const name = item[0];
+      const itemPrice = item[1];
+
+      if (!name) return;
+
       const card = document.createElement("div");
       card.className = "card";
-
-      const imageUrl = item.image_url || "";
-
-      if (imageUrl) {
-        const img = document.createElement("img");
-        img.src = imageUrl;
-        img.alt = item.name || item.Name || "Scrap item";
-        card.appendChild(img);
-      }
 
       const details = document.createElement("div");
       details.className = "details";
 
       const heading = document.createElement("h3");
-      heading.textContent = item.name || item.Name || "Scrap Item";
+      heading.textContent = name;
 
       const price = document.createElement("p");
       price.className = "price";
-      price.textContent =
-        "₹" + item.price + " / " + (item.unit || "kg");
+
+      price.textContent = itemPrice
+        ? "₹" + itemPrice + " / kg"
+        : "Contact for price";
 
       details.appendChild(heading);
       details.appendChild(price);
@@ -413,14 +449,20 @@ async function loadItems() {
       container.appendChild(card);
     });
 
+    status.textContent =
+      "Rates refreshed: " + new Date().toLocaleString("en-IN");
+
   } catch (error) {
     status.textContent =
-      "Unable to load items. Please try again later.";
+      "Unable to load prices. Please try again later.";
     console.error(error);
   }
 }
 
 loadItems();
+
+setInterval(loadItems, 5 * 60 * 1000);
+
 </script>
 
 </body>
