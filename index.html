@@ -449,9 +449,11 @@ async function loadItems() {
       card.href =
         "https://wa.me/918247566743?text=" +
         encodeURIComponent(
-          "Hello Sri Renuka Enterprises, I am interested in " +
-          name + ". Please share the details."
-        );
+  "Hello Sri Renuka Enterprises,\n\n" +
+  "I want to sell: " + name + ".\n\n" +
+  "I will attach a photo of my scrap. " +
+  "Please share the price and collection details."
+);
 
       card.target = "_blank";
       card.rel = "noopener noreferrer";
