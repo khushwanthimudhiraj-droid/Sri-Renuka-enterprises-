@@ -173,7 +173,31 @@
     .card img { width: 100%; height: 205px; object-fit: cover; display: block; background: #e5eee5; }
     .details { padding: 17px; }
     .details h3 { color: var(--forest); font-size: 18px; margin-bottom: 5px; }
-    .price { color: var(--green); font-size: 21px; font-weight: 800; }
+    .price { color: var(--green); font-size: 21px; font-weight: 800; }.item-enquiry-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 11px;
+  background: #168b4b;
+  color: white;
+  text-decoration: none;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 800;
+  transition: background .2s;
+}
+
+.item-enquiry-button:hover {
+  background: #116f3b;
+}
+.item-image-link {
+  display: block;
+  text-decoration: none;
+}
+    
     #status { text-align: center; color: var(--muted); margin: 16px; }
     .steps-section { background: var(--forest); color: var(--cream); }
     .steps-section .section-heading h2 { color: var(--cream); }
@@ -435,26 +459,88 @@ async function loadItems() {
       status.textContent = "No scrap items available.";
       return;
     }
+ 
 
-    data.forEach(item => {
-      const name = item[0];
-      const itemPrice = item[1];
-      const imageURL = item[2];
+data.forEach(item => {
+  const name = item[0];
+  const itemPrice = item[1];
+  const imageURL = item[2];
 
-      if (!name) return;
+  if (!name) return;
 
-      // Make the item clickable for WhatsApp enquiry
-      const card = document.createElement("a");
-      card.className = "card";
-      card.href =
-        "https://wa.me/918247566743?text=" +
-        encodeURIComponent(
-  "Hello Sri Renuka Enterprises,\n\n" +
-  "I want to sell: " + name + ".\n\n" +
-  "I will attach a photo of my scrap. " +
-  "Please share the price and collection details."
-);
+  // Create item card
+  const card = document.createElement("div");
+  card.className = "card";
 
+  // Display price
+  const displayPrice = itemPrice
+    ? (
+        itemPrice.includes("/kg") ||
+        itemPrice.includes("/ kg")
+          ? "₹" + itemPrice
+          : "₹" + itemPrice + " / kg"
+      )
+    : "Contact for price";
+
+  // Prepare WhatsApp enquiry message
+  const message =
+    "Hello Sri Renuka Enterprises,\n\n" +
+    "I am interested in selling: " + name + ".\n" +
+    "Displayed price: " + displayPrice + "\n\n" +
+    "Please share more details about the price and collection.";
+
+  const whatsappURL =
+    "https://wa.me/918247566743?text=" +
+    encodeURIComponent(message);
+
+  // Keep image clickable for WhatsApp
+  if (imageURL) {
+    const imageLink = document.createElement("a");
+    imageLink.className = "item-image-link";
+    imageLink.href = whatsappURL;
+    imageLink.target = "_blank";
+    imageLink.rel = "noopener noreferrer";
+
+    const img = document.createElement("img");
+    img.src = imageURL;
+    img.alt = name;
+    img.loading = "lazy";
+
+    img.onerror = function () {
+      imageLink.style.display = "none";
+    };
+
+    imageLink.appendChild(img);
+    card.appendChild(imageLink);
+  }
+
+  // Item details
+  const details = document.createElement("div");
+  details.className = "details";
+
+  const heading = document.createElement("h3");
+  heading.textContent = name;
+
+  const price = document.createElement("p");
+  price.className = "price";
+  price.textContent = displayPrice;
+
+  // Separate WhatsApp enquiry button
+  const enquiryButton = document.createElement("a");
+  enquiryButton.className = "item-enquiry-button";
+  enquiryButton.href = whatsappURL;
+  enquiryButton.target = "_blank";
+  enquiryButton.rel = "noopener noreferrer";
+  enquiryButton.innerHTML = "&#128172; Enquire on WhatsApp";
+
+  details.appendChild(heading);
+  details.appendChild(price);
+  details.appendChild(enquiryButton);
+
+  card.appendChild(details);
+  container.appendChild(card);
+});
+    
       card.target = "_blank";
       card.rel = "noopener noreferrer";
       card.style.textDecoration = "none";
