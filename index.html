@@ -509,6 +509,7 @@ data.forEach(item => {
     img.onerror = function () {
       imageLink.style.display = "none";
     };
+    
 
     imageLink.appendChild(img);
     card.appendChild(imageLink);
@@ -541,52 +542,7 @@ data.forEach(item => {
   container.appendChild(card);
 });
     
-      card.target = "_blank";
-      card.rel = "noopener noreferrer";
-      card.style.textDecoration = "none";
-      card.setAttribute(
-        "aria-label",
-        "Enquire about " + name + " on WhatsApp"
-      );
-
-      // Display item photo
-      if (imageURL) {
-        const img = document.createElement("img");
-        img.src = imageURL;
-        img.alt = name;
-        img.loading = "lazy";
-
-        img.onerror = function () {
-          this.style.display = "none";
-        };
-
-        card.appendChild(img);
-      }
-
-      const details = document.createElement("div");
-      details.className = "details";
-
-      const heading = document.createElement("h3");
-      heading.textContent = name;
-
-      const price = document.createElement("p");
-      price.className = "price";
-
-      price.textContent = itemPrice
-        ? (
-            itemPrice.includes("/kg") ||
-            itemPrice.includes("/ kg")
-              ? "₹" + itemPrice
-              : "₹" + itemPrice + " / kg"
-          )
-        : "Contact for price";
-
-      details.appendChild(heading);
-      details.appendChild(price);
-
-      card.appendChild(details);
-      container.appendChild(card);
-    });
+      
 
     status.textContent =
       "Rates refreshed: " +
