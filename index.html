@@ -356,25 +356,30 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 
-<script>
 
+<script>
 async function loadItems() {
   const status = document.getElementById("status");
   const container = document.getElementById("items");
 
-  const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vROPUwFyyMCX9HfjrPg3gbUCo5xeTIfCvL-Tu9m4ucjsolrEu2_E_aJ27ks1EIDWNb0vsx5PjXzftst/pub?gid=0&single=true&output=csv";
+  // Your new Google Sheets CSV link
+  const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSDKREjDHXEzHKEqv62ic7PEJ2RH7ptzgkUfykLVHQhDzC2RL_7S7-PBuDHB9xK5LCjpW4UaKsNYlXO/pub?gid=0&single=true&output=csv";
 
   try {
-    status.textContent = "Updating scrap prices...";
+    status.textContent = "Updating scrap items...";
 
-    const response = await fetch(sheetURL + "&t=" + Date.now());
+    const response = await fetch(
+      sheetURL + "&refresh=" + Date.now(),
+      { cache: "no-store" }
+    );
 
     if (!response.ok) {
       throw new Error("Unable to fetch Google Sheet");
     }
 
-    const csv = await response.text();
+    const csv = (await response.text()).replace(/^\uFEFF/, "");
 
+    // Read CSV correctly, including quoted fields
     function parseCSV(text) {
       const rows = [];
       let row = [];
@@ -394,10 +399,17 @@ async function loadItems() {
         } else if (char === "," && !quoted) {
           row.push(value.trim());
           value = "";
-        } else if ((char === "\n" || char === "\r") && !quoted) {
+        } else if (
+          (char === "\n" || char === "\r") && !quoted
+        ) {
           if (char === "\r" && text[i + 1] === "\n") i++;
+
           row.push(value.trim());
-          if (row.some(cell => cell !== "")) rows.push(row);
+
+          if (row.some(cell => cell !== "")) {
+            rows.push(row);
+          }
+
           row = [];
           value = "";
         } else {
@@ -406,7 +418,10 @@ async function loadItems() {
       }
 
       row.push(value.trim());
-      if (row.some(cell => cell !== "")) rows.push(row);
+
+      if (row.some(cell => cell !== "")) {
+        rows.push(row);
+      }
 
       return rows;
     }
@@ -424,11 +439,41 @@ async function loadItems() {
     data.forEach(item => {
       const name = item[0];
       const itemPrice = item[1];
+      const imageURL = item[2];
 
       if (!name) return;
 
-      const card = document.createElement("div");
+      // Make the item clickable for WhatsApp enquiry
+      const card = document.createElement("a");
       card.className = "card";
+      card.href =
+        "https://wa.me/918247566743?text=" +
+        encodeURIComponent(
+          "Hello Sri Renuka Enterprises, I am interested in " +
+          name + ". Please share the details."
+        );
+
+      card.target = "_blank";
+      card.rel = "noopener noreferrer";
+      card.style.textDecoration = "none";
+      card.setAttribute(
+        "aria-label",
+        "Enquire about " + name + " on WhatsApp"
+      );
+
+      // Display item photo
+      if (imageURL) {
+        const img = document.createElement("img");
+        img.src = imageURL;
+        img.alt = name;
+        img.loading = "lazy";
+
+        img.onerror = function () {
+          this.style.display = "none";
+        };
+
+        card.appendChild(img);
+      }
 
       const details = document.createElement("div");
       details.className = "details";
@@ -440,30 +485,39 @@ async function loadItems() {
       price.className = "price";
 
       price.textContent = itemPrice
-        ? "₹" + itemPrice + " / kg"
+        ? (
+            itemPrice.includes("/kg") ||
+            itemPrice.includes("/ kg")
+              ? "₹" + itemPrice
+              : "₹" + itemPrice + " / kg"
+          )
         : "Contact for price";
 
       details.appendChild(heading);
       details.appendChild(price);
+
       card.appendChild(details);
       container.appendChild(card);
     });
 
     status.textContent =
-      "Rates refreshed: " + new Date().toLocaleString("en-IN");
+      "Rates refreshed: " +
+      new Date().toLocaleString("en-IN");
 
   } catch (error) {
     status.textContent =
       "Unable to load prices. Please try again later.";
-    console.error(error);
+
+    console.error("Scrap items error:", error);
   }
 }
 
 loadItems();
 
+// Automatically refresh every 5 minutes
 setInterval(loadItems, 5 * 60 * 1000);
-
 </script>
+
 
 </body>
 </html>
